@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Auto Letter Creator</title>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f2f2f2;
+    padding:20px;
+}
+.container{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+button{
+    padding:10px 20px;
+    background:#007BFF;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+#output{
+    margin-top:20px;
+    white-space:pre-wrap;
+    border:1px solid #ccc;
+    padding:10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Auto Letter Creator</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+<input type="text" id="subject" placeholder="Enter Subject">
+<textarea id="message" placeholder="Enter Message"></textarea>
+
+<button onclick="createLetter()">Create Letter</button>
+
+<div id="output"></div>
+</div>
+
+<script>
+function createLetter(){
+    let name = document.getElementById("name").value;
+    let subject = document.getElementById("subject").value;
+    let message = document.getElementById("message").value;
+
+    let letter = `Date: ${new Date().toLocaleDateString()}
+
+To,
+The Manager
+
+Subject: ${subject}
+
+Dear Sir/Madam,
+
+${message}
+
+Thank you.
+
+Yours faithfully,
+${name}`;
+
+    document.getElementById("output").innerText = letter;
+}
+</script>
+
+</body>
+</html>
